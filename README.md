@@ -18,3 +18,28 @@ TBD
 [Refer this](https://github.com/egovernments/Citizen-Complaint-Resolution-System/blob/develop/frontend/micro-ui/README.md)
 
 
+---- 25 March 26 : Local Deployment ----
+ What we did today → What PR #7 contains
+                                                                                                                                                                                                                           
+  ┌───────────────────────────────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐ 
+  │                                           Task                                            │                                                         PR #7                                                          │   
+  ├───────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Fix _update_citymodule_db — broken psql -v variable syntax replaced with direct SQL       │ ✅ local-setup/jupyter/dataloader/crs_loader.py lines 548-575                                                          │
+  │ string escaping                                                                           │                                                                                                                        │
+  ├───────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
+  │ Auto-add new tenant to PGR/HRMS citymodule when load_tenant() is called                   │ ✅ utilities/crs_dataloader/crs_loader.py — new _enable_module_for_tenant() + _update_citymodule_db() called after     │   ─
+  │                                                                                           │ tenant creation                                                                                                        │   
+  ├───────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
+  │ Default password eGov@123 for employees missing a password from Excel                     │ ✅ Both files — Fix 2 block                                                                                            │
+  ├───────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
+  │ Fix 1: Restore original usernames from Excel (unified_loader was stripping underscores)   │ ✅ local-setup/jupyter/dataloader/crs_loader.py                                                                        │
+  ├───────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
+  │ Fix 3: Force password update via HRMS _update for both new + existing employees           │ ✅ local-setup/jupyter/dataloader/crs_loader.py                                                                        │
+  ├───────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤   
+  │ REQUEST_TIMEOUT = 30 constant added to utilities version                                  │ ✅                                                                                                                     │
+  └───────────────────────────────────────────────────────────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘   
+                  
+  ---                                                                                                                                                                                                                      
+  In one line: PR #7 ensures that when a tenant is created it's automatically registered in PGR/HRMS citymodule (no more manual DB edits), employees always get eGov@123 as a fallback password, and the DB update SQL
+  actually works now.                                                                                                                                                                                                      
+   
